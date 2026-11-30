@@ -4,12 +4,13 @@
 | :--- | :--- |
 | **Course Title & Code** | Web Development – III |
 | **Programme & Semester** | B.Tech CSE & Specializations |
-| **Faculty Name** | Pratik Raj Verma |
+| **Faculty Name** | Mohd Shadav |
 | **Type of Assessment** | Project (Coding-based Capstone) |
 | **Maximum Marks** | 10 Marks |
 | **COs & Bloom's Level** | CO1, CO2, CO3, CO4 &mdash; L6 (Create) |
 | **Submission Mode** | Zosima / GitHub Repository Link |
 
+Deployed Project Link: https://capstone-taupe-kappa.vercel.app/
 ---
 
 ## 📌 Executive Summary & Problem Statement
