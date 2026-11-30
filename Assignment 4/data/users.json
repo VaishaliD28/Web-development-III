@@ -1,0 +1,32 @@
+[
+  {
+    "_id": "180d1df5edb373f52a7af95e",
+    "id": "180d1df5edb373f52a7af95e",
+    "username": "victor",
+    "email": "victor@example.com",
+    "password": "$2a$10$4e480e9524181b20e864b86f5916fe18$978c97b503000c2e2ccc246281d75bbe395148dbc193e0427d008a4bf70a33ab",
+    "role": "user",
+    "createdAt": "2026-11-27T10:32:22.110Z",
+    "updatedAt": "2026-11-27T10:32:22.110Z"
+  },
+  {
+    "_id": "de9b035fe4ece36d41670e8a",
+    "id": "de9b035fe4ece36d41670e8a",
+    "username": "admin",
+    "email": "admin_1795775542143@test.com",
+    "password": "$2a$10$87ad6ce3310c4826d55f1af149a8cf5c$764f8d31ce20493ed3f73c7b0b891e957a4997e648006df7f304226c04dd53e9",
+    "role": "admin",
+    "createdAt": "2026-11-27T10:32:22.146Z",
+    "updatedAt": "2026-11-27T10:32:22.146Z"
+  },
+  {
+    "_id": "9927d24af3aad36d3aec9613",
+    "id": "9927d24af3aad36d3aec9613",
+    "username": "vaishali",
+    "email": "vaishali27@example.com",
+    "password": "$2a$10$41af59292c179c3f9421fa9555f91555$29d33f80ca9f65ff0b4b8eb11819611b08305e7738c7b6b873531ec971bbfca1",
+    "role": "user",
+    "createdAt": "2026-11-27T10:42:45.212Z",
+    "updatedAt": "2026-11-27T10:42:45.212Z"
+  }
+]

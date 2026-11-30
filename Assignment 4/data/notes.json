@@ -1,0 +1,18 @@
+[
+  {
+    "_id": "766105e420617e8b436f9ebb",
+    "title": "My First Note (Edited)",
+    "content": "Updated content for Unit 4",
+    "owner": "180d1df5edb373f52a7af95e",
+    "createdAt": "2026-11-27T10:32:22.125Z",
+    "updatedAt": "2026-11-27T10:32:22.137Z"
+  },
+  {
+    "_id": "5baa67b58f95e722ea946583",
+    "title": "My First Note",
+    "content": "This is my first note of web dev -III",
+    "owner": "9927d24af3aad36d3aec9613",
+    "createdAt": "2026-11-27T10:51:11.742Z",
+    "updatedAt": "2026-11-27T10:51:11.742Z"
+  }
+]
