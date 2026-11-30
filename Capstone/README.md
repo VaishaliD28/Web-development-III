@@ -10,7 +10,9 @@
 | **COs & Bloom's Level** | CO1, CO2, CO3, CO4 &mdash; L6 (Create) |
 | **Submission Mode** | Zosima / GitHub Repository Link |
 
-Deployed Project Link: https://capstone-taupe-kappa.vercel.app/
+Backend Deployment Link: https://bookmyshow-backend-6rr7.onrender.com
+Frontend Deployment Link: https://bookmyshow-frontend-beta.vercel.app
+
 ---
 
 ## 📌 Executive Summary & Problem Statement
