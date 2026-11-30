@@ -1,0 +1,72 @@
+[
+  {
+    "_id": "6b0bb8ed922e2825a4f28637",
+    "createdAt": "2026-11-29T05:32:29.491Z",
+    "updatedAt": "2026-11-29T05:32:29.493Z",
+    "name": "System Administrator",
+    "email": "admin@bookmyshow.com",
+    "password": "$2a$10$xsJRQAQLgPM8h8l4ltq1k.dvVvU4Ej0Ww6B9dqAzfFBaybH7I5cpi",
+    "role": "admin",
+    "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80"
+  },
+  {
+    "_id": "6b0bb8ed7a49785cc74612a1",
+    "createdAt": "2026-11-29T05:32:29.619Z",
+    "updatedAt": "2026-11-29T05:32:29.619Z",
+    "name": "Vaishali Sharma",
+    "email": "user@example.com",
+    "password": "$2a$10$mVA2CfI/sdK2Y0B9vzTir.dR4XJ7tYCWsbOuwnKeYsvjfjWs2cHGa",
+    "role": "user",
+    "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80"
+  },
+  {
+    "_id": "6b0bb8ed88a9c0c5439665da",
+    "createdAt": "2026-11-29T05:32:29.704Z",
+    "updatedAt": "2026-11-29T05:32:29.704Z",
+    "name": "GitHub Octocat",
+    "email": "github.user@example.com",
+    "githubId": "gh_987654321",
+    "role": "user",
+    "avatar": "https://avatars.githubusercontent.com/u/583231?v=4"
+  },
+  {
+    "_id": "6b0bb8f3213951d936b335a6",
+    "createdAt": "2026-11-29T05:32:35.482Z",
+    "updatedAt": "2026-11-29T05:32:35.482Z",
+    "name": "Test Candidate",
+    "email": "test_1795930355463@example.com",
+    "password": "$2a$10$6sZDhcf9SpnYW/YOnpuIvOUL2OTZ1kin2gEmlRsd1Tl9HfctODoBG",
+    "role": "user",
+    "avatar": "https://ui-avatars.com/api/?name=Test%20Candidate&background=e50914&color=fff"
+  },
+  {
+    "_id": "6b0d0ff93f291eb6210272f9",
+    "createdAt": "2026-11-30T05:56:09.074Z",
+    "updatedAt": "2026-11-30T05:56:09.074Z",
+    "name": "Test Candidate",
+    "email": "test_1796018169055@example.com",
+    "password": "$2a$10$m7uwaEDIVM9IyCs6boOrL.e2vXEaAoidxwR2HLfjEMf2m6vdIWKVe",
+    "role": "user",
+    "avatar": "https://ui-avatars.com/api/?name=Test%20Candidate&background=e50914&color=fff"
+  },
+  {
+    "_id": "6b0d10a2b7ec7cfad864bf9e",
+    "createdAt": "2026-11-30T05:58:58.257Z",
+    "updatedAt": "2026-11-30T05:58:58.257Z",
+    "name": "Test Candidate",
+    "email": "test_1796018338242@example.com",
+    "password": "$2a$10$be3XQqfT/Ls1uLVsF1idx.rGAVcR2vwmk3H768zKSWHhKwm/L0tCO",
+    "role": "user",
+    "avatar": "https://ui-avatars.com/api/?name=Test%20Candidate&background=e50914&color=fff"
+  },
+  {
+    "_id": "6b0d12cc77bdc50c4bfecc89",
+    "createdAt": "2026-11-30T06:08:12.224Z",
+    "updatedAt": "2026-11-30T06:08:12.224Z",
+    "name": "Test Candidate",
+    "email": "test_1796018892202@example.com",
+    "password": "$2a$10$bBzpEagYBEBI8VAL.cvIV.L07jP/M2zcSOlWXc9E2iO8VNpz9YK.e",
+    "role": "user",
+    "avatar": "https://ui-avatars.com/api/?name=Test%20Candidate&background=e50914&color=fff"
+  }
+]

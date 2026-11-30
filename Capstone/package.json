@@ -1,0 +1,37 @@
+{
+  "name": "bookmyshow-capstone",
+  "version": "1.0.0",
+  "description": "Book My Show — Full Stack Capstone Project with Node.js, Express, MongoDB, JWT/RBAC, GitHub OAuth, Socket.IO, and Nodemailer",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "seed": "node src/seed/seeder.js",
+    "test": "node test/test_capstone.js"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "mongodb",
+    "mongoose",
+    "jwt",
+    "rbac",
+    "socket.io",
+    "nodemailer",
+    "github-oauth",
+    "bookmyshow"
+  ],
+  "author": "Vaishali - B.Tech CSE",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.3.0",
+    "morgan": "^1.10.0",
+    "nodemailer": "^6.9.13",
+    "socket.io": "^4.7.5"
+  }
+}

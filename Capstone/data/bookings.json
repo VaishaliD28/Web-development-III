@@ -1,0 +1,96 @@
+[
+  {
+    "_id": "6b0bb8edccc1c1b4fa9b894c",
+    "createdAt": "2026-11-29T05:32:29.707Z",
+    "updatedAt": "2026-11-29T05:32:29.707Z",
+    "bookingReference": "BMS-SAMPLE-001",
+    "user": "6b0bb8ed7a49785cc74612a1",
+    "show": "6b0bb8ed0d7566a85708a33c",
+    "seatsBooked": [
+      "A1",
+      "A2"
+    ],
+    "numberOfSeats": 2,
+    "totalAmount": 900,
+    "bookingStatus": "CONFIRMED",
+    "paymentMethod": "UPI",
+    "paymentStatus": "PAID",
+    "emailNotificationSent": true
+  },
+  {
+    "_id": "6b0bb8f39efa03bb91278a7f",
+    "createdAt": "2026-11-29T05:32:35.866Z",
+    "updatedAt": "2026-11-29T05:32:36.170Z",
+    "bookingReference": "BMS-MX1EKBDM-SS0X",
+    "user": "6b0bb8f3213951d936b335a6",
+    "show": "6b0bb8f33209a202a0ea7544",
+    "seatsBooked": [
+      "D1",
+      "D2",
+      "D3"
+    ],
+    "numberOfSeats": 3,
+    "totalAmount": 1650,
+    "bookingStatus": "CANCELLED",
+    "paymentMethod": "UPI",
+    "paymentStatus": "REFUNDED",
+    "emailNotificationSent": true
+  },
+  {
+    "_id": "6b0d0ff90be44208f7083a77",
+    "createdAt": "2026-11-30T05:56:09.328Z",
+    "updatedAt": "2026-11-30T05:56:09.554Z",
+    "bookingReference": "BMS-MX2UUGOG-B32P",
+    "user": "6b0d0ff93f291eb6210272f9",
+    "show": "6b0d0ff9a7bf030b05c2943e",
+    "seatsBooked": [
+      "D1",
+      "D2",
+      "D3"
+    ],
+    "numberOfSeats": 3,
+    "totalAmount": 1650,
+    "bookingStatus": "CANCELLED",
+    "paymentMethod": "UPI",
+    "paymentStatus": "REFUNDED",
+    "emailNotificationSent": true
+  },
+  {
+    "_id": "6b0d10a263b6d3eb08972ed0",
+    "createdAt": "2026-11-30T05:58:58.525Z",
+    "updatedAt": "2026-11-30T05:58:58.717Z",
+    "bookingReference": "BMS-MX2UY38D-6CV0",
+    "user": "6b0d10a2b7ec7cfad864bf9e",
+    "show": "6b0d10a287c0394fb43651fa",
+    "seatsBooked": [
+      "D1",
+      "D2",
+      "D3"
+    ],
+    "numberOfSeats": 3,
+    "totalAmount": 1650,
+    "bookingStatus": "CANCELLED",
+    "paymentMethod": "UPI",
+    "paymentStatus": "REFUNDED",
+    "emailNotificationSent": true
+  },
+  {
+    "_id": "6b0d12cc10321d934aa9e25b",
+    "createdAt": "2026-11-30T06:08:12.636Z",
+    "updatedAt": "2026-11-30T06:08:12.847Z",
+    "bookingReference": "BMS-MX2V9YSC-LM4P",
+    "user": "6b0d12cc77bdc50c4bfecc89",
+    "show": "6b0d12cc7c1ac942870e6061",
+    "seatsBooked": [
+      "D1",
+      "D2",
+      "D3"
+    ],
+    "numberOfSeats": 3,
+    "totalAmount": 1650,
+    "bookingStatus": "CANCELLED",
+    "paymentMethod": "UPI",
+    "paymentStatus": "REFUNDED",
+    "emailNotificationSent": true
+  }
+]

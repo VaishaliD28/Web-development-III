@@ -1,0 +1,170 @@
+[
+  {
+    "_id": "6b0bb8ed0d7566a85708a33c",
+    "createdAt": "2026-11-29T05:32:29.704Z",
+    "updatedAt": "2026-11-29T05:32:29.704Z",
+    "title": "Dune: Part Two",
+    "description": "Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family.",
+    "category": "Movie",
+    "language": "English (IMAX 3D)",
+    "genre": [
+      "Sci-Fi",
+      "Adventure",
+      "Action"
+    ],
+    "posterUrl": "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=80",
+    "venue": {
+      "name": "PVR Superplex IMAX",
+      "city": "Bengaluru",
+      "screen": "IMAX Audi 1"
+    },
+    "showTime": "2026-12-01T05:32:29.704Z",
+    "ticketPrice": 450,
+    "totalSeats": 40,
+    "availableSeats": 38,
+    "bookedSeats": [
+      "A1",
+      "A2"
+    ],
+    "status": "ACTIVE",
+    "createdBy": "6b0bb8ed922e2825a4f28637"
+  },
+  {
+    "_id": "6b0bb8edee984b5369bed3e5",
+    "createdAt": "2026-11-29T05:32:29.705Z",
+    "updatedAt": "2026-11-29T05:32:29.705Z",
+    "title": "Oppenheimer",
+    "description": "The story of American scientist J. Robert Oppenheimer and his role in the development of the atomic bomb.",
+    "category": "Movie",
+    "language": "English",
+    "genre": [
+      "Biography",
+      "Drama",
+      "History"
+    ],
+    "posterUrl": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=600&q=80",
+    "venue": {
+      "name": "INOX Forum South",
+      "city": "Bengaluru",
+      "screen": "Audi 4"
+    },
+    "showTime": "2026-12-02T05:32:29.704Z",
+    "ticketPrice": 380,
+    "totalSeats": 40,
+    "availableSeats": 40,
+    "bookedSeats": [],
+    "status": "ACTIVE",
+    "createdBy": "6b0bb8ed922e2825a4f28637"
+  },
+  {
+    "_id": "6b0bb8edc7d8ed4288cb42e3",
+    "createdAt": "2026-11-29T05:32:29.705Z",
+    "updatedAt": "2026-11-29T05:32:29.705Z",
+    "title": "Coldplay: Music of the Spheres Tour",
+    "description": "Experience Coldplay live with spectacular visuals, guest artists, and iconic anthems in a historic stadium spectacle.",
+    "category": "Concert",
+    "language": "English",
+    "genre": [
+      "Rock",
+      "Pop",
+      "Live Music"
+    ],
+    "posterUrl": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=600&q=80",
+    "venue": {
+      "name": "DY Patil Stadium",
+      "city": "Mumbai",
+      "screen": "Main Arena Stage A"
+    },
+    "showTime": "2026-12-06T05:32:29.704Z",
+    "ticketPrice": 2500,
+    "totalSeats": 50,
+    "availableSeats": 48,
+    "bookedSeats": [
+      "B1",
+      "B2"
+    ],
+    "status": "ACTIVE",
+    "createdBy": "6b0bb8ed922e2825a4f28637"
+  },
+  {
+    "_id": "6b0bb8eddca6d5fdd627c244",
+    "createdAt": "2026-11-29T05:32:29.705Z",
+    "updatedAt": "2026-11-29T05:32:29.705Z",
+    "title": "Arijit Singh Live Symphony",
+    "description": "An unforgettable musical evening with Arijit Singh backed by an international 40-piece grand orchestra.",
+    "category": "Concert",
+    "language": "Hindi",
+    "genre": [
+      "Bollywood",
+      "Classical",
+      "Acoustic"
+    ],
+    "posterUrl": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80",
+    "venue": {
+      "name": "Palace Grounds",
+      "city": "Bengaluru",
+      "screen": "Grand Lawn Stage"
+    },
+    "showTime": "2026-12-04T05:32:29.704Z",
+    "ticketPrice": 1800,
+    "totalSeats": 50,
+    "availableSeats": 50,
+    "bookedSeats": [],
+    "status": "ACTIVE",
+    "createdBy": "6b0bb8ed922e2825a4f28637"
+  },
+  {
+    "_id": "6b0bb8ed484376d7cc0085de",
+    "createdAt": "2026-11-29T05:32:29.706Z",
+    "updatedAt": "2026-11-29T05:32:29.706Z",
+    "title": "The Lion King Musical",
+    "description": "The award-winning Broadway phenomenon featuring awe-inspiring puppetry, costumes, and unforgettable Disney music.",
+    "category": "Play",
+    "language": "English",
+    "genre": [
+      "Musical",
+      "Drama",
+      "Family"
+    ],
+    "posterUrl": "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=600&q=80",
+    "venue": {
+      "name": "Jamshed Bhabha Theatre NCPA",
+      "city": "Mumbai",
+      "screen": "Main Stage"
+    },
+    "showTime": "2026-12-03T05:32:29.704Z",
+    "ticketPrice": 1200,
+    "totalSeats": 40,
+    "availableSeats": 40,
+    "bookedSeats": [],
+    "status": "ACTIVE",
+    "createdBy": "6b0bb8ed922e2825a4f28637"
+  },
+  {
+    "_id": "6b0bb8ed5390bc2cd772ec37",
+    "createdAt": "2026-11-29T05:32:29.706Z",
+    "updatedAt": "2026-11-29T05:32:29.706Z",
+    "title": "India vs Australia — T20 Super Clash",
+    "description": "High-voltage international cricket action under the floodlights at the iconic Chinnaswamy stadium.",
+    "category": "Sports",
+    "language": "Multilingual Commentary",
+    "genre": [
+      "Cricket",
+      "T20",
+      "Championship"
+    ],
+    "posterUrl": "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=600&q=80",
+    "venue": {
+      "name": "M. Chinnaswamy Stadium",
+      "city": "Bengaluru",
+      "screen": "Pavilion Stand"
+    },
+    "showTime": "2026-12-05T05:32:29.704Z",
+    "ticketPrice": 1500,
+    "totalSeats": 50,
+    "availableSeats": 50,
+    "bookedSeats": [],
+    "status": "ACTIVE",
+    "createdBy": "6b0bb8ed922e2825a4f28637"
+  }
+]

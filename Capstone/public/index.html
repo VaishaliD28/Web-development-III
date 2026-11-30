@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookMyShow — Full Stack Capstone</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Header / Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand-logo" onclick="app.showHome()">
+        <span class="logo-red">book</span><span class="logo-white">my</span><span class="logo-red">show</span>
+        <span class="badge-tag">CAPSTONE</span>
+      </div>
+
+      <div class="search-bar-wrap">
+        <i class="fa fa-search search-icon"></i>
+        <input type="text" id="searchInput" placeholder="Search for Movies, Concerts, Plays, Sports..." oninput="app.handleSearch(this.value)">
+      </div>
+
+      <div class="nav-actions">
+        <div class="user-greeting" id="userGreeting" style="display: none;">
+          <img id="userAvatar" class="nav-avatar" src="" alt="Avatar">
+          <span id="userNameDisplay">User</span>
+          <span class="role-badge" id="userRoleBadge">user</span>
+        </div>
+
+        <button class="btn btn-outline" id="myBookingsBtn" style="display: none;" onclick="app.openMyBookings()">
+          <i class="fa fa-ticket-alt"></i> My Bookings
+        </button>
+
+        <button class="btn btn-admin" id="adminPanelBtn" style="display: none;" onclick="app.openAdminModal()">
+          <i class="fa fa-shield-alt"></i> Admin Panel
+        </button>
+
+        <button class="btn btn-primary" id="loginBtn" onclick="app.openAuthModal('login')">
+          <i class="fa fa-user"></i> Sign In
+        </button>
+
+        <button class="btn btn-secondary" id="logoutBtn" style="display: none;" onclick="app.handleLogout()">
+          <i class="fa fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+    </div>
+
+    <!-- Category Filter Bar -->
+    <nav class="category-strip">
+      <button class="cat-pill active" onclick="app.filterCategory('')">All Categories</button>
+      <button class="cat-pill" onclick="app.filterCategory('Movie')"><i class="fa fa-film"></i> Movies</button>
+      <button class="cat-pill" onclick="app.filterCategory('Concert')"><i class="fa fa-music"></i> Concerts</button>
+      <button class="cat-pill" onclick="app.filterCategory('Play')"><i class="fa fa-theater-masks"></i> Plays</button>
+      <button class="cat-pill" onclick="app.filterCategory('Sports')"><i class="fa fa-football-ball"></i> Sports</button>
+      <div class="socket-status" id="socketStatusIndicator">
+        <span class="status-dot"></span> <span id="socketStatusText">Connecting...</span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero-banner">
+    <div class="hero-content">
+      <h2>Experience Live Entertainment In Real Time</h2>
+      <p>Browse shows, book tickets with instant confirmation, live seat sync via Socket.IO, and Nodemailer e-tickets.</p>
+    </div>
+  </section>
+
+  <!-- Live Activity Ticker (Socket.IO Real-time Events) -->
+  <div class="live-ticker-container" id="liveTickerBar">
+    <div class="ticker-label"><i class="fa fa-bolt"></i> LIVE ACTIVITY:</div>
+    <div class="ticker-text" id="liveTickerText">Real-time socket channel established. Listening for bookings...</div>
+  </div>
+
+  <!-- Main Content Area -->
+  <main class="main-container">
+    <div class="section-header">
+      <h3 id="galleryTitle">Recommended Shows & Events</h3>
+      <span class="count-badge" id="showsCountBadge">Loading...</span>
+    </div>
+
+    <div class="shows-grid" id="showsGrid">
+      <!-- Show cards injected here -->
+    </div>
+  </main>
+
+  <!-- Seat Selection & Booking Modal -->
+  <div class="modal-overlay" id="seatBookingModal" style="display: none;">
+    <div class="modal-container modal-large">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalShowTitle">Show Title</h3>
+          <p class="modal-subtitle" id="modalShowVenue">Venue &bull; Time</p>
+        </div>
+        <button class="btn-close" onclick="app.closeSeatModal()">&times;</button>
+      </div>
+
+      <div class="modal-body seat-selection-body">
+        <div class="screen-indicator">
+          <div class="screen-curve"></div>
+          <span class="screen-text">ALL EYES THIS WAY (SCREEN)</span>
+        </div>
+
+        <!-- Interactive Seat Matrix -->
+        <div class="seat-matrix-wrapper">
+          <div class="seat-matrix" id="seatMatrix">
+            <!-- Dynamically generated seats -->
+          </div>
+        </div>
+
+        <div class="seat-legend">
+          <div class="legend-item"><span class="seat-sample available"></span> Available</div>
+          <div class="legend-item"><span class="seat-sample selected"></span> Selected</div>
+          <div class="legend-item"><span class="seat-sample booked"></span> Booked</div>
+        </div>
+
+        <!-- Booking Summary -->
+        <div class="booking-summary-box">
+          <div class="summary-line">
+            <span>Selected Seats:</span>
+            <strong id="selectedSeatsLabel">None</strong>
+          </div>
+          <div class="summary-line">
+            <span>Ticket Price (each):</span>
+            <span id="ticketPriceLabel">₹0</span>
+          </div>
+          <div class="summary-line summary-total">
+            <span>Total Payable:</span>
+            <strong class="total-price" id="totalPriceLabel">₹0</strong>
+          </div>
+          <div class="payment-method-row">
+            <label for="paymentMethodSelect"><i class="fa fa-credit-card"></i> Payment Method:</label>
+            <select id="paymentMethodSelect" class="form-input-sm">
+              <option value="UPI">UPI (GPay / PhonePe / Paytm)</option>
+              <option value="CREDIT_CARD">Credit Card</option>
+              <option value="DEBIT_CARD">Debit Card</option>
+              <option value="NET_BANKING">Net Banking</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="app.closeSeatModal()">Cancel</button>
+        <button class="btn btn-primary btn-book" id="confirmBookBtn" onclick="app.confirmBooking()">
+          <i class="fa fa-check-circle"></i> Confirm Booking
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authentication Modal (Login / Signup / GitHub OAuth) -->
+  <div class="modal-overlay" id="authModal" style="display: none;">
+    <div class="modal-container modal-auth">
+      <div class="modal-header">
+        <h3 id="authModalTitle">Sign In</h3>
+        <button class="btn-close" onclick="app.closeAuthModal()">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- GitHub OAuth Button -->
+        <a href="/api/auth/github" class="btn-github-oauth">
+          <i class="fab fa-github"></i> Continue with GitHub
+        </a>
+
+        <div class="divider-text"><span>OR CONTINUE WITH EMAIL</span></div>
+
+        <form id="authForm" onsubmit="app.handleAuthSubmit(event)">
+          <div class="form-group" id="nameGroup" style="display: none;">
+            <label>Full Name</label>
+            <input type="text" id="authNameInput" class="form-input" placeholder="e.g. John Doe">
+          </div>
+
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="authEmailInput" class="form-input" placeholder="e.g. user@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="authPasswordInput" class="form-input" placeholder="Minimum 6 characters" required>
+          </div>
+
+          <div class="form-group" id="roleGroup" style="display: none;">
+            <label>Account Type (For Viva / Demo)</label>
+            <select id="authRoleSelect" class="form-input">
+              <option value="user">Regular User (Browse & Book)</option>
+              <option value="admin">Administrator (Create / Manage Shows & View Users)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="authSubmitBtn">
+            Sign In
+          </button>
+        </form>
+
+        <div class="auth-toggle-note">
+          <span id="authToggleText">Don't have an account?</span>
+          <a href="javascript:void(0)" id="authToggleLink" onclick="app.toggleAuthMode()">Sign Up</a>
+        </div>
+
+        <div class="auth-hints">
+          <p><strong>Demo Credentials:</strong></p>
+          <p>User: <code>user@example.com</code> / <code>userPassword123</code></p>
+          <p>Admin: <code>admin@bookmyshow.com</code> / <code>adminPassword123</code></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Bookings Modal -->
+  <div class="modal-overlay" id="myBookingsModal" style="display: none;">
+    <div class="modal-container modal-large">
+      <div class="modal-header">
+        <h3><i class="fa fa-ticket-alt"></i> My Booking History</h3>
+        <button class="btn-close" onclick="app.closeMyBookings()">&times;</button>
+      </div>
+      <div class="modal-body" id="myBookingsList">
+        <!-- Injected list of bookings -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Panel Modal (Show CRUD & User Management) -->
+  <div class="modal-overlay" id="adminPanelModal" style="display: none;">
+    <div class="modal-container modal-large">
+      <div class="modal-header">
+        <h3><i class="fa fa-shield-alt"></i> Admin Control Panel (RBAC Protected)</h3>
+        <button class="btn-close" onclick="app.closeAdminModal()">&times;</button>
+      </div>
+
+      <div class="admin-tab-nav">
+        <button class="tab-btn active" onclick="app.switchAdminTab('newShow')">Add New Show</button>
+        <button class="tab-btn" onclick="app.switchAdminTab('allBookings')">All Bookings</button>
+        <button class="tab-btn" onclick="app.switchAdminTab('allUsers')">Platform Users</button>
+      </div>
+
+      <div class="modal-body" id="adminModalContent">
+        <!-- Form to Add Show -->
+        <div id="adminNewShowTab">
+          <form onsubmit="app.handleCreateShow(event)" class="admin-show-form">
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label>Show / Event Title *</label>
+                <input type="text" id="newShowTitle" class="form-input" required placeholder="e.g. Gladiator II">
+              </div>
+              <div class="form-group">
+                <label>Category *</label>
+                <select id="newShowCategory" class="form-input">
+                  <option value="Movie">Movie</option>
+                  <option value="Concert">Concert</option>
+                  <option value="Play">Play</option>
+                  <option value="Sports">Sports</option>
+                  <option value="Comedy">Comedy</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Description *</label>
+              <textarea id="newShowDesc" class="form-input" rows="2" required placeholder="Synopsis or event description"></textarea>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Language</label>
+                <input type="text" id="newShowLang" class="form-input" placeholder="e.g. English / Hindi" value="English">
+              </div>
+              <div class="form-group">
+                <label>Ticket Price (₹) *</label>
+                <input type="number" id="newShowPrice" class="form-input" required min="50" value="350">
+              </div>
+              <div class="form-group">
+                <label>Total Seats</label>
+                <input type="number" id="newShowSeats" class="form-input" value="40" min="10" max="100">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group flex-1">
+                <label>Venue Name</label>
+                <input type="text" id="newShowVenueName" class="form-input" value="PVR Cinemas" placeholder="Venue name">
+              </div>
+              <div class="form-group">
+                <label>City</label>
+                <input type="text" id="newShowCity" class="form-input" value="Bengaluru">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Poster Image URL</label>
+              <input type="url" id="newShowPoster" class="form-input" placeholder="https://..." value="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=600&q=80">
+            </div>
+
+            <button type="submit" class="btn btn-primary"><i class="fa fa-plus"></i> Publish Show</button>
+          </form>
+        </div>
+
+        <div id="adminAllBookingsTab" style="display: none;">
+          <div id="adminBookingsList">Loading bookings...</div>
+        </div>
+
+        <div id="adminAllUsersTab" style="display: none;">
+          <div id="adminUsersList">Loading registered users...</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Real-Time Chat Widget (Socket.IO Real-time Communication) -->
+  <div class="chat-widget-container" id="chatWidget">
+    <div class="chat-header" onclick="app.toggleChatBox()">
+      <div class="chat-header-title">
+        <i class="fa fa-comments"></i> Live Audience Chat
+      </div>
+      <i class="fa fa-chevron-up" id="chatToggleIcon"></i>
+    </div>
+    <div class="chat-body" id="chatBody" style="display: none;">
+      <div class="chat-messages" id="chatMessages">
+        <div class="chat-bubble system">Welcome to the live show discussion! Connects in real time via Socket.IO.</div>
+      </div>
+      <form class="chat-input-bar" onsubmit="app.handleSendMessage(event)">
+        <input type="text" id="chatInputText" placeholder="Type a message..." autocomplete="off">
+        <button type="submit"><i class="fa fa-paper-plane"></i></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Real-Time Live Notification Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Scripts -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
